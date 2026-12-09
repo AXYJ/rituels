@@ -32,6 +32,7 @@ import {
   VOLUME_KEY,
 } from "../utils/storageKeys";
 import { restoreName } from "../utils/socketHelpers";
+import { roomPath } from "../utils/roomCode";
 
 // Volume enregistré (0.5 par défaut, et côté serveur où localStorage n'existe pas)
 const readVolume = (key: string) => {
@@ -44,7 +45,14 @@ const readVolume = (key: string) => {
 const GameContext = createContext<GameContextType | undefined>(undefined);
 
 // Création du provider
-export const GameProvider = ({ children }: { children: ReactNode }) => {
+export const GameProvider = ({
+  children,
+  initialRoomCode,
+}: {
+  children: ReactNode;
+  // Code lu dans l'URL /rooms/[roomCode] : il prime sur la partie gardée dans sessionStorage
+  initialRoomCode?: string;
+}) => {
   // Créé une seule fois côté navigateur ; la connexion démarre dans l'effet ci-dessous
   const [socket] = useState<Socket | null>(() =>
     typeof window === "undefined"
@@ -57,7 +65,10 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
   const [isConnected, setIsConnected] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<View>("home");
+  // Avec un code de départ, la reconnexion automatique (plus bas) envoie join_game
+  // dès que la socket est connectée : le joueur arrive directement dans le lobby.
   const [roomCode, setRoomCode] = useState(() => {
+    if (initialRoomCode) return initialRoomCode;
     if (typeof window !== "undefined") {
       return sessionStorage.getItem(ROOM_CODE_KEY) || "";
     }
@@ -266,6 +277,20 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
     },
     [socket]
   );
+
+  // ----------------
+  // Adresse partageable : /rooms/CODE dans le lobby et en partie, / à l'accueil
+  // ----------------
+  // replaceState change seulement l'adresse affichée : pas de rechargement, la
+  // socket reste connectée et aucune entrée n'est ajoutée à l'historique (le
+  // bouton retour se comporte comme avant). Couvre aussi les erreurs pour
+  // rejoindre : roomHandlers vide roomCode, et l'adresse revient sur /.
+  useEffect(() => {
+    const url = view !== "home" && roomCode ? roomPath(roomCode) : "/";
+    if (window.location.pathname !== url) {
+      window.history.replaceState(window.history.state, "", url);
+    }
+  }, [view, roomCode]);
 
   // ----------------
   // Valeurs du contexte

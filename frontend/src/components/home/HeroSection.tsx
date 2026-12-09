@@ -9,10 +9,10 @@ import { useGame } from "../../context/GameContext";
 import Logo from "../Logo";
 import ImageButton from "../ImageButton";
 import ErrorToast from "../ErrorToast";
+import { ROOM_CODE_LENGTH } from "../../utils/roomCode";
 
 const MotionImage = motion(Image);
 
-const ROOM_CODE_LENGTH = 6;
 // Durée de l'animation Lottie de la première visite
 const LOTTIE_DURATION = 9.5;
 
