@@ -7,7 +7,8 @@ import { motion } from "framer-motion";
 
 // Import des hooks
 import copyToClipboard from "../../utils/copyToClipboard";
-import CodeCopiedToast from "../CodeCopiedToast";
+import { inviteLink } from "../../utils/roomCode";
+import LinkCopiedToast from "../LinkCopiedToast";
 
 // Import du contexte
 import { useGame } from "../../context/GameContext";
@@ -79,11 +80,11 @@ export default function RulesModal({
                 Code : {roomCode}{" "}
                 <Image
                   src="/assets/copy.png"
-                  alt="Copier"
+                  alt="Copier le lien d'invitation"
                   width={32}
                   height={32}
                   className="h-4 w-4 cursor-pointer transition-transform duration-300 ease-in-out hover:scale-110 lg:h-8 lg:w-8"
-                  onClick={() => copyToClipboard(roomCode, setCopySuccess)}
+                  onClick={() => copyToClipboard(inviteLink(roomCode), setCopySuccess)}
                 />
               </h3>
               <div className="grid grid-cols-5 items-center gap-2">
@@ -195,7 +196,7 @@ export default function RulesModal({
         </div>
       </div>
 
-      <CodeCopiedToast show={copySuccess} />
+      <LinkCopiedToast show={copySuccess} />
     </motion.div>
   );
 }

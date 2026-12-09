@@ -2,8 +2,8 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 
-/** Bandeau « Code copié ! » partagé par le lobby et la modale de réglages */
-export default function CodeCopiedToast({ show }: { show: boolean }) {
+/** Bandeau « Lien d'invitation copié ! » partagé par le lobby et la modale de réglages */
+export default function LinkCopiedToast({ show }: { show: boolean }) {
   return (
     <AnimatePresence>
       {show && (
@@ -14,7 +14,7 @@ export default function CodeCopiedToast({ show }: { show: boolean }) {
           exit={{ opacity: 0, y: -20 }}
           className="fixed top-10 left-1/2 z-9999 flex -translate-x-1/2 items-center gap-4 rounded-md bg-green-500 px-8 py-4 text-2xl text-white shadow-lg"
         >
-          Code copié !
+          Lien d&apos;invitation copié !
         </motion.div>
       )}
     </AnimatePresence>

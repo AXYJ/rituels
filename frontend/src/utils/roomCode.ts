@@ -11,3 +11,11 @@ export function normalizeRoomCode(code: string): string | null {
 
 /** Chemin de la page d'une salle : /rooms/ABC234 */
 export const roomPath = (code: string) => `/rooms/${code}`;
+
+/**
+ * Lien d'invitation complet : https://rituels.xiao-web.com/rooms/ABC234 en prod.
+ * L'origine est celle de la page, donc le lien reste juste en local et sur les
+ * prévisualisations Vercel.
+ */
+export const inviteLink = (code: string, origin = window.location.origin) =>
+  `${origin}${roomPath(code)}`;
