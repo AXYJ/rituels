@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import GameApp from "../../GameApp";
 import { normalizeRoomCode } from "../../../utils/roomCode";
 
-// Lien d'invitation : rituels.xiao-web.com/rooms/ABC234 ouvre directement le lobby.
+// Lien d'invitation : rituels.xiao-web.com/room/ABC234 ouvre directement le lobby.
 // C'est la même appli que l'accueil : rester sur un seul composant client garde
 // la connexion Socket.io ouverte quand on passe de l'accueil au lobby puis au jeu.
 

@@ -14,10 +14,10 @@ test("normalizeRoomCode refuse les caractères absents des codes générés et l
 });
 
 test("roomPath et inviteLink donnent le chemin et le lien complet", () => {
-  expect(roomPath("ABC234")).toBe("/rooms/ABC234");
+  expect(roomPath("ABC234")).toBe("/room/ABC234");
   expect(inviteLink("ABC234", "https://rituels.xiao-web.com")).toBe(
-    "https://rituels.xiao-web.com/rooms/ABC234"
+    "https://rituels.xiao-web.com/room/ABC234"
   );
   // Par défaut, l'origine de la page (jsdom : http://localhost:3000)
-  expect(inviteLink("ABC234")).toBe(`${window.location.origin}/rooms/ABC234`);
+  expect(inviteLink("ABC234")).toBe(`${window.location.origin}/room/ABC234`);
 });

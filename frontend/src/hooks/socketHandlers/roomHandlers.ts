@@ -53,7 +53,7 @@ export const registerRoomHandlers = (
 
     // Erreurs salon
     // Quand on n'a pas pu rejoindre, on oublie le code : sinon la reconnexion
-    // automatique renverrait join_game, et l'adresse resterait /rooms/CODE.
+    // automatique renverrait join_game, et l'adresse resterait /room/CODE.
     room_full: () => {
       setRoomCode("");
       setError("La partie est pleine !");
