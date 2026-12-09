@@ -50,7 +50,7 @@ export const GameProvider = ({
   initialRoomCode,
 }: {
   children: ReactNode;
-  // Code lu dans l'URL /rooms/[roomCode] : il prime sur la partie gardée dans sessionStorage
+  // Code lu dans l'URL /room/[roomCode] : il prime sur la partie gardée dans sessionStorage
   initialRoomCode?: string;
 }) => {
   // Créé une seule fois côté navigateur ; la connexion démarre dans l'effet ci-dessous
@@ -279,7 +279,7 @@ export const GameProvider = ({
   );
 
   // ----------------
-  // Adresse partageable : /rooms/CODE dans le lobby et en partie, / à l'accueil
+  // Adresse partageable : /room/CODE dans le lobby et en partie, / à l'accueil
   // ----------------
   // replaceState change seulement l'adresse affichée : pas de rechargement, la
   // socket reste connectée et aucune entrée n'est ajoutée à l'historique (le

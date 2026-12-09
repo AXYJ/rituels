@@ -64,7 +64,7 @@ function AudioPlayer() {
   );
 }
 
-// initialRoomCode : code lu dans l'URL /rooms/[roomCode], pour rejoindre directement le lobby
+// initialRoomCode : code lu dans l'URL /room/[roomCode], pour rejoindre directement le lobby
 export default function GameApp({
   initialRoomCode,
 }: {

@@ -10,6 +10,6 @@ export default function copyToClipboard(
       setTimeout(() => setCopySuccess(false), 2000);
     })
     .catch((err) => {
-      console.error("Erreur lors de la copie du code :", err);
+      console.error("Erreur lors de la copie :", err);
     });
 }
