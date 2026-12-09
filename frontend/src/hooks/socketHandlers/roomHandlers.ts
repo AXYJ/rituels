@@ -52,12 +52,28 @@ export const registerRoomHandlers = (
     },
 
     // Erreurs salon
-    room_full: () => setError("La partie est pleine !"),
+    // Quand on n'a pas pu rejoindre, on oublie le code : sinon la reconnexion
+    // automatique renverrait join_game, et l'adresse resterait /rooms/CODE.
+    room_full: () => {
+      setRoomCode("");
+      setError("La partie est pleine !");
+    },
     server_busy: () =>
       setError("Trop de parties créées, réessaie dans un instant."),
-    room_not_found: () => setError("Partie introuvable !"),
-    game_already_started: () => setError("La partie a déjà commencé !"),
-    already_in_room: () => setError("Tu es déjà dans une partie !"),
+    room_not_found: () => {
+      // La salle n'existe plus : inutile de la proposer à nouveau sur l'accueil
+      sessionStorage.removeItem(ROOM_CODE_KEY);
+      setRoomCode("");
+      setError("Partie introuvable !");
+    },
+    game_already_started: () => {
+      setRoomCode("");
+      setError("La partie a déjà commencé !");
+    },
+    already_in_room: () => {
+      setRoomCode("");
+      setError("Tu es déjà dans une partie !");
+    },
     name_rejected: () => setError("Pseudo refusé !"),
     name_rate_limited: () =>
       setError("Trop de changements de pseudo, réessaie dans un instant."),

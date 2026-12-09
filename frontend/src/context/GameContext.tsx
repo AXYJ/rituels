@@ -32,6 +32,7 @@ import {
   VOLUME_KEY,
 } from "../utils/storageKeys";
 import { restoreName } from "../utils/socketHelpers";
+import { roomPath } from "../utils/roomCode";
 
 // Volume enregistré (0.5 par défaut, et côté serveur où localStorage n'existe pas)
 const readVolume = (key: string) => {
@@ -276,6 +277,20 @@ export const GameProvider = ({
     },
     [socket]
   );
+
+  // ----------------
+  // Adresse partageable : /rooms/CODE dans le lobby et en partie, / à l'accueil
+  // ----------------
+  // replaceState change seulement l'adresse affichée : pas de rechargement, la
+  // socket reste connectée et aucune entrée n'est ajoutée à l'historique (le
+  // bouton retour se comporte comme avant). Couvre aussi les erreurs pour
+  // rejoindre : roomHandlers vide roomCode, et l'adresse revient sur /.
+  useEffect(() => {
+    const url = view !== "home" && roomCode ? roomPath(roomCode) : "/";
+    if (window.location.pathname !== url) {
+      window.history.replaceState(window.history.state, "", url);
+    }
+  }, [view, roomCode]);
 
   // ----------------
   // Valeurs du contexte

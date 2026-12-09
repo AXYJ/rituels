@@ -3,7 +3,7 @@ import { renderHook } from "@testing-library/react";
 import type { Socket } from "socket.io-client";
 
 import { useSocketListeners } from "../src/hooks/useSocketListeners";
-import { PLAYER_NAME_KEY } from "../src/utils/storageKeys";
+import { PLAYER_NAME_KEY, ROOM_CODE_KEY } from "../src/utils/storageKeys";
 import type { Card, HistoryItem, Player, SocketActions } from "../src/types/game";
 
 type Handler = (...args: unknown[]) => void;
@@ -144,4 +144,21 @@ test("card_played : la main cachée d'un adversaire perd la carte jouée et gagn
     player("other", { deck: { cards: [hidden("a"), hidden("b"), hidden("c")] } }),
   ]);
   expect(players.find((p) => p.id === "other")!.deck.cards!.map((c) => c.id)).toEqual(["b", "c", "d"]);
+});
+
+test("room_not_found : le code est oublié (état et sessionStorage)", () => {
+  const { handlers, actions } = setup();
+  sessionStorage.setItem(ROOM_CODE_KEY, "ABC234");
+  handlers.room_not_found();
+  expect(actions.setRoomCode).toHaveBeenCalledWith("");
+  expect(sessionStorage.getItem(ROOM_CODE_KEY)).toBeNull();
+  expect(actions.setError).toHaveBeenCalledWith("Partie introuvable !");
+});
+
+test("room_full, game_already_started, already_in_room : le code est oublié", () => {
+  for (const event of ["room_full", "game_already_started", "already_in_room"]) {
+    const { handlers, actions } = setup();
+    handlers[event]();
+    expect(actions.setRoomCode).toHaveBeenCalledWith("");
+  }
 });
