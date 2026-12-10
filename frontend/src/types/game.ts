@@ -13,7 +13,7 @@ export interface Card {
 
 // Type pour un élément d'historique
 export interface HistoryItem {
-  type: "card" | "message";
+  type: "card" | "message" | "reshuffle";
   card?: Card;
   player: string;
   playerName?: string;

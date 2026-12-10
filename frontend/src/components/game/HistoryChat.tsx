@@ -79,6 +79,14 @@ export default function HistoryChat() {
               );
             }
 
+            if (h.type === "reshuffle") {
+              return (
+                <div key={index} className="text-md lg:text-xl">
+                  <span className="text-green">{playerName}</span> a remélangé sa main
+                </div>
+              );
+            }
+
             return (
               <div key={index} className="text-md lg:text-xl">
                 <span>{playerName}</span>
