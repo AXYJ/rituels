@@ -116,7 +116,7 @@ export function createCard(rules) {
  */
 export function drawNewHand(rules, size) {
   const cards = []
-  for( let i=0;  i < size;  i++) {
+  for (let i = 0; i < size; i++) {
     cards.push(createCard(rules))
   }
   return cards

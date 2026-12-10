@@ -34,7 +34,6 @@ test("drawNewHand pioche le nombre de cartes demandé", () => {
   hand.forEach(card => {
     assert.ok(Object.keys(rules.symbolRules).includes(card.symbol));
     assert.ok(Object.keys(rules.colorRules).includes(card.color));
-  }) 
-  console.log(hand);
+  })
   assert.equal(hand.length, 3)
 })
