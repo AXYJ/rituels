@@ -250,6 +250,13 @@ export const GameProvider = ({
     [socket]
   );
 
+  // Remélanger sa main (consomme le tour)
+  const reshuffleHand = useCallback(() => {
+    if (socket) {
+      socket.emit("reshuffle_hand");
+    }
+  }, [socket]);
+
   // Envoyer un message
   const sendMessage = useCallback(
     (message: string) => {
@@ -321,6 +328,7 @@ export const GameProvider = ({
       playerTurn,
       setPlayerTurn,
       cardPlayed,
+      reshuffleHand,
       playerOrder,
       setPlayerOrder,
       setLocalPlayerDeck,
@@ -359,6 +367,7 @@ export const GameProvider = ({
       startGame,
       playerTurn,
       cardPlayed,
+      reshuffleHand,
       playerOrder,
       setLocalPlayerDeck,
       history,

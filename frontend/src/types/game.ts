@@ -48,6 +48,7 @@ export interface GameContextType {
   quitLobby: () => void;
   startGame: () => void;
   cardPlayed: (card: Card) => void;
+  reshuffleHand: () => void;
   sendMessage: (message: string) => void;
   resetGame: () => void;
   // Règles

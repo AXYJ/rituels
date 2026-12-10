@@ -18,7 +18,8 @@ export const RULES_EFFECTS = [
 
 export const RULES_FOOTER_PARAGRAPHS = [
   "Les valeurs des symboles et les pouvoirs des couleurs sont répartis aléatoirement à chaque partie.",
-  "À votre tour, vous devez jouer une carte de votre main.",
+  "À votre tour, vous devez soit jouer une carte de votre main, soit remélanger votre main.",
+  "Remélanger remplace vos 3 cartes par 3 nouvelles. Vous ne gagnez aucune graine et le pouvoir en cours, comme le gel, ne s'applique pas au joueur suivant.",
   "Le joueur dont le score atteint ou dépasse le quota défini en premier remporte la partie.",
   "Pour vous aider, vous avez à votre disposition un bloc-notes où vous pouvez noter vos hypothèses ainsi qu'une messagerie qui recense toutes les cartes qui ont été jouées.",
 ];

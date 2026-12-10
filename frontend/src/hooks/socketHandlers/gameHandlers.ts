@@ -96,8 +96,6 @@ export const registerGameHandlers = (
       setPlayerTurn(newOrder[0]);
       setPlayerOrder(newOrder);
 
-      // A faire !!!
-      // Ajouter un nouveau son
       playSfx("flipcard", sfxVolumeRef);
 
       // Nouvelle main entière : cachée pour les adversaires, mais avec les mêmes ids
