@@ -24,12 +24,14 @@ import PlayerDeck from "../game/PlayerDeck";
 import OpponentDecks from "../game/OpponentDecks";
 import RulesModal from "../game/RulesModal";
 import QuitModal from "../game/QuitModal";
+import InfoModal from "../game/InfoModal";
 import NoMorePlayersScreen from "../game/NoMorePlayersScreen";
 import Logo from "../Logo";
 
 export default function Game() {
   const [showRules, setShowRules] = useState(false);
   const [showQuit, setShowQuit] = useState(false);
+  const [showInfo, setShowInfo] = useState(false);
   const {
     playerTurn,
     cardPlayed,
@@ -121,6 +123,20 @@ export default function Game() {
 
         <div className="z-10 col-start-3 col-end-4 flex h-fit w-fit cursor-pointer items-center gap-4 justify-self-end rounded-full px-6 py-2">
           <span className="text-lg lg:text-4xl">Quota : {threshold}</span>
+
+          <motion.button
+            onClick={() => setShowInfo(true)}
+            className="transition-transform duration-300 hover:scale-110"
+            whileTap={{ scale: 0.9 }}
+          >
+            <Image
+              src="/assets/informations.png"
+              alt="Aide : les outils de la partie"
+              width={50}
+              height={50}
+              className="h-8 w-8 lg:h-16 lg:w-16"
+            />
+          </motion.button>
 
           <motion.button
             onClick={() => {
@@ -257,6 +273,11 @@ export default function Game() {
               }}
             />
           )}
+        </AnimatePresence>
+
+        {/* Info Modal */}
+        <AnimatePresence>
+          {showInfo && <InfoModal onClose={() => setShowInfo(false)} />}
         </AnimatePresence>
 
         {/* Quit Modal */}

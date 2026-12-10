@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { calculateCardPoints, getNextPlayerOrder } from "../src/gameLogic.js";
+import { calculateCardPoints, getNextPlayerOrder, drawNewHand } from "../src/gameLogic.js";
 
 const rules = {
   symbolRules: { cercle: 3, croix: 2 },
@@ -26,4 +26,14 @@ test("Répétition reprend l'effet réellement appliqué au tour précédent", (
 test("getNextPlayerOrder saute les joueurs partis", () => {
   const players = [{ id: "a" }, { id: "b", leavedPlayer: true }, { id: "c" }];
   assert.deepEqual(getNextPlayerOrder(["a", "b", "c"], players), ["c", "a", "b"]);
+});
+
+test("drawNewHand pioche le nombre de cartes demandé", () => {
+  const hand = drawNewHand(rules, 3);
+
+  hand.forEach((card) => {
+    assert.ok(Object.keys(rules.symbolRules).includes(card.symbol));
+    assert.ok(Object.keys(rules.colorRules).includes(card.color));
+  });
+  assert.equal(hand.length, 3);
 });

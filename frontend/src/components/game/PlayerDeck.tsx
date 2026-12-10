@@ -45,7 +45,7 @@ export default function PlayerDeck({
     };
   }, [selectedCardIndex]);
 
-  const { playerTurn, players, propositions } = useGame();
+  const { playerTurn, players, propositions, reshuffleHand } = useGame();
 
   const handleClick = (e: React.MouseEvent, card: Card, index: number) => {
     e.stopPropagation();
@@ -89,6 +89,25 @@ export default function PlayerDeck({
             {Math.abs(me?.score ?? 0) > 1 ? "graines" : "graine"}
           </span>
         </div>
+        {/* Remélanger : remplace toute la main, consomme le tour (actif seulement à son tour) */}
+        <motion.button
+          type="button"
+          onClick={reshuffleHand}
+          disabled={!isMyTurn}
+          aria-label="Remélanger ma main (passe mon tour)"
+          title="Remélanger ma main (passe mon tour)"
+          className={`relative z-30 shrink-0 transition-opacity ${isMyTurn ? "cursor-pointer" : "pointer-events-none opacity-40"}`}
+          whileHover={{ rotate: 180 }}
+          whileTap={{ scale: 0.9 }}
+        >
+          <Image
+            src="/assets/shuffle.png"
+            alt=""
+            width={50}
+            height={50}
+            className="h-8 w-8 lg:h-12 lg:w-12"
+          />
+        </motion.button>
       </div>
 
       <AnimatePresence>

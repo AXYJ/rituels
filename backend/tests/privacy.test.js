@@ -54,3 +54,18 @@ test("les règles complètes sont révélées à la fin de la partie", async () 
   assert.ok(Object.values(finalRules.symbolRules).every((v) => typeof v === "number"));
   assert.ok(Object.values(finalRules.colorRules).every((v) => typeof v === "string"));
 });
+
+test("l'adversaire ne voit pas mes nouvelles cartes", async () => {
+  const game = await startedGame(server, 2);
+  const player = game.byId[game.first];
+  const other = game.players.find((p) => p !== player);
+
+  player.emit("reshuffle_hand");
+  await settle();
+
+  const mine = player.last("hand_reshuffled").args[3];
+  const theirs = other.last("hand_reshuffled").args[3];
+  assert.ok(mine.every((card) => card.symbol && card.color));
+  assert.ok(theirs.every((card) => card.symbol === "" && card.color === ""));
+  assert.deepEqual(theirs.map((c) => c.id), mine.map((c) => c.id));
+});

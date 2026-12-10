@@ -49,7 +49,7 @@ export default function HistoryChat() {
 
   return (
     <div
-      className={`relative z-10 col-start-1 col-end-2 row-start-3 row-end-4 mr-4 mb-2 flex flex-col justify-center self-end pt-2 transition-all duration-300 ease-in-out hover:h-[50vh] lg:mb-4 lg:h-full ${usingHistory ? "h-[50vh]" : "h-[120%]"}`}
+      className={`relative z-10 col-start-1 col-end-2 row-start-3 row-end-4 mr-4 mb-2 flex flex-col justify-center self-end pt-2 transition-all duration-300 ease-in-out hover:h-[50vh] lg:mb-4 lg:h-full ${usingHistory ? "h-[50vh]" : "h-[150%]"}`}
       onClick={() => setUsingHistory(!usingHistory)}
     >
       <Image
@@ -75,6 +75,15 @@ export default function HistoryChat() {
                 <div key={index} className="text-md lg:text-xl">
                   <span className="text-green">{playerName}</span> :{" "}
                   <span>{h.message}</span>
+                </div>
+              );
+            }
+
+            if (h.type === "reshuffle") {
+              return (
+                <div key={index} className="text-md lg:text-xl">
+                  <span>{playerName}</span>
+                  {" a remélangé sa main"}
                 </div>
               );
             }
@@ -108,7 +117,7 @@ export default function HistoryChat() {
       </div>
 
       <form
-        className="lg:h-10 z-10 mx-2 mb-2 flex h-8 rounded-lg bg-white lg:mx-4 lg:mb-4"
+        className="z-10 mx-2 mb-2 flex h-8 rounded-lg bg-white lg:mx-4 lg:mb-4 lg:h-10"
         onSubmit={handleSendMessage}
       >
         <input

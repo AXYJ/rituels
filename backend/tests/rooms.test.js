@@ -99,6 +99,29 @@ test("règles d'accès : pas de partie lancée par un invité, pas de carte hors
   assert.equal(current.count("card_played"), 1);
 });
 
+test("règles d'accès : pas de repioche hors tour", async () => {
+  const game = await startedGame(server, 2);
+  const current = game.byId[game.order[0]];
+  const notTurn = game.byId[game.order[1]];
+
+  notTurn.clear();
+  notTurn.emit("reshuffle_hand");
+  await settle();
+  assert.equal(notTurn.count("hand_reshuffled"), 0);
+  const update = notTurn.last("room_updated").args[0];
+  assert.equal(update.playerOrder[0], game.order[0]);
+  assert.deepEqual(
+    update.players.find((p) => p.id === notTurn.id).deck.cards.map((c) => c.id),
+    game.hands[notTurn.id].map((c) => c.id)
+  );
+
+  current.emit("reshuffle_hand");
+  await settle();
+  assert.equal(current.count("hand_reshuffled"), 1);
+  const newOrder = notTurn.last("hand_reshuffled").args[2];
+  assert.equal(newOrder[0], notTurn.id);
+});
+
 test("en partie : le joueur dont c'est le tour part, le tour passe au suivant", async () => {
   const game = await startedGame(server, 3);
   const leaver = game.byId[game.first];
