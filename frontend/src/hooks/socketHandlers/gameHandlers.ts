@@ -80,17 +80,17 @@ export const registerGameHandlers = (
 
     // Mélange de la main
     hand_reshuffled: (
-      idPlayer: string, 
-      playerName: string, 
-      newOrder: string[], 
+      idPlayer: string,
+      playerName: string,
+      newOrder: string[],
       newCards: Card[]
     ) => {
       setHistory((prev) => [
         ...prev,
         {
-          type: "reshuffle", 
-          player: idPlayer, 
-          playerName
+          type: "reshuffle",
+          player: idPlayer,
+          playerName,
         },
       ]);
       setPlayerTurn(newOrder[0]);
@@ -100,15 +100,11 @@ export const registerGameHandlers = (
       // Ajouter un nouveau son
       playSfx("flipcard", sfxVolumeRef);
 
+      // Nouvelle main entière : cachée pour les adversaires, mais avec les mêmes ids
       setPlayers((prev) =>
-        prev.map((p) => {
-          if (p.id !== idPlayer) return p;
-          // Même échange pour tous : la main des adversaires est cachée mais garde les ids
-          if (p.deck.cards) {
-            p.deck = { cards: newCards };
-          }
-          return p;
-        })
+        prev.map((p) =>
+          p.id === idPlayer ? { ...p, deck: { cards: newCards } } : p
+        )
       );
     },
 

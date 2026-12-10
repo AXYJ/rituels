@@ -82,7 +82,8 @@ export default function HistoryChat() {
             if (h.type === "reshuffle") {
               return (
                 <div key={index} className="text-md lg:text-xl">
-                  <span className="text-green">{playerName}</span> a remélangé sa main
+                  <span>{playerName}</span>
+                  {" a remélangé sa main"}
                 </div>
               );
             }
@@ -116,7 +117,7 @@ export default function HistoryChat() {
       </div>
 
       <form
-        className="lg:h-10 z-10 mx-2 mb-2 flex h-8 rounded-lg bg-white lg:mx-4 lg:mb-4"
+        className="z-10 mx-2 mb-2 flex h-8 rounded-lg bg-white lg:mx-4 lg:mb-4 lg:h-10"
         onSubmit={handleSendMessage}
       >
         <input
