@@ -30,10 +30,10 @@ test("getNextPlayerOrder saute les joueurs partis", () => {
 
 test("drawNewHand pioche le nombre de cartes demandé", () => {
   const hand = drawNewHand(rules, 3);
- 
-  hand.forEach(card => {
+
+  hand.forEach((card) => {
     assert.ok(Object.keys(rules.symbolRules).includes(card.symbol));
     assert.ok(Object.keys(rules.colorRules).includes(card.color));
-  })
-  assert.equal(hand.length, 3)
-})
+  });
+  assert.equal(hand.length, 3);
+});

@@ -115,11 +115,11 @@ export function createCard(rules) {
  * Pioche une nouvelle main de size cartes
  */
 export function drawNewHand(rules, size) {
-  const cards = []
+  const cards = [];
   for (let i = 0; i < size; i++) {
-    cards.push(createCard(rules))
+    cards.push(createCard(rules));
   }
-  return cards
+  return cards;
 }
 
 

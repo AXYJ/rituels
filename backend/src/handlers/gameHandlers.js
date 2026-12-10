@@ -1,11 +1,11 @@
 import {
-    whoStart,
-    getNextPlayerOrder,
-    checkWin,
-    calculateCardPoints,
-    createCard,
-    generateRules,
-    drawNewHand
+  whoStart,
+  getNextPlayerOrder,
+  checkWin,
+  calculateCardPoints,
+  createCard,
+  generateRules,
+  drawNewHand
 } from "../gameLogic.js";
 import { getRoomAndPlayer } from "../rooms.js";
 import {
@@ -129,6 +129,40 @@ export const registerGameHandlers = (io, socket, rooms) => {
       player.score,
       points,
       viewerId === socket.id ? newCard : hideCard(newCard),
+    ]);
+  });
+
+  socket.on("reshuffle_hand", () => {
+    const found = getRoomAndPlayer(socket, rooms);
+    if (!found) return;
+    const { room, player } = found;
+    // Partie en cours, tour du joueur
+    if (room.isGameOver) return;
+    if (room.playerOrder?.[0] !== socket.id) {
+      // Client désynchronisé (tour, main) : on renvoie l'état réel pour qu'il ne reste pas bloqué
+      emitRoomUpdated(io, room, { withOrder: true });
+      return;
+    }
+
+    const cards = drawNewHand(room.rules, 3);
+    room.lastEffect = null;
+
+    player.deck.cards = cards;
+
+    room.playerOrder = getNextPlayerOrder(room.playerOrder, room.players);
+
+    room.history.push({
+      type: "reshuffle",
+      player: socket.id,
+      playerName: player.name,
+      score: player.score,
+    });
+
+    emitToRoom(io, room, "hand_reshuffled", (viewerId) => [
+      socket.id,
+      player.name,
+      room.playerOrder,
+      viewerId === socket.id ? cards : cards.map(hideCard),
     ]);
   });
 
