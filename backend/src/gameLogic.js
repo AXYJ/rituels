@@ -111,6 +111,17 @@ export function createCard(rules) {
   return { id: randomUUID(), symbol, color };
 }
 
+/**
+ * Pioche une nouvelle main de size cartes
+ */
+export function drawNewHand(rules, size) {
+  const cards = []
+  for( let i=0;  i < size;  i++) {
+    cards.push(createCard(rules))
+  }
+  return cards
+}
+
 
 /**
  * Vérifie si un joueur a gagné

@@ -4,7 +4,8 @@ import {
     checkWin,
     calculateCardPoints,
     createCard,
-    generateRules
+    generateRules,
+    drawNewHand
 } from "../gameLogic.js";
 import { getRoomAndPlayer } from "../rooms.js";
 import {
@@ -56,13 +57,7 @@ export const registerGameHandlers = (io, socket, rooms) => {
     room.playerOrder = whoStart(room.players);
     room.players.forEach((p) => {
       p.score = 0;
-      p.deck = {
-        cards: [
-          createCard(room.rules),
-          createCard(room.rules),
-          createCard(room.rules),
-        ],
-      };
+      p.deck = { cards: drawNewHand(room.rules, 3) };
       p.inLobby = false;
     });
     room.history = [];
