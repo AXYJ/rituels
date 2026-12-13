@@ -19,8 +19,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/a-propos`,
+      lastModified: new Date("2026-12-13"),
+      changeFrequency: "yearly",
+      priority: 0.6,
+    },
+    {
       url: `${baseUrl}/mentions-legales`,
-      lastModified: new Date("2026-10-10"),
+      lastModified: new Date("2026-12-13"),
       changeFrequency: "yearly",
       priority: 0.3,
     },

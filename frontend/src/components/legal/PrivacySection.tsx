@@ -194,7 +194,7 @@ export default function PrivacySection() {
             </li>
             <li>
               <strong>Fontshare (Indian Type Foundry)</strong> (Inde) : fournit
-              la police de cette page. Votre navigateur la télécharge depuis
+              la police de cette page, de la page des règles et de la page À propos. Votre navigateur la télécharge depuis
               leurs serveurs, qui reçoivent donc votre adresse IP.
             </li>
           </ul>

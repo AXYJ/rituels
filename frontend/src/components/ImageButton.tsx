@@ -16,6 +16,11 @@ const BACKGROUNDS = {
 
 export type ImageButtonVariant = keyof typeof BACKGROUNDS;
 
+// The long image looks squashed under this width (e.g. a one-word label)
+const MIN_WIDTH: Partial<Record<ImageButtonVariant, string>> = {
+  long: "inline-block min-w-72 text-center",
+};
+
 interface ImageButtonProps {
   variant: ImageButtonVariant;
   href?: string;
@@ -60,7 +65,7 @@ export default function ImageButton({
     variants,
     whileHover,
     whileTap: { scale: 0.9 },
-    className: `relative cursor-pointer shadow-black transition-shadow duration-300 hover:shadow-lg disabled:cursor-not-allowed ${className}`,
+    className: `relative cursor-pointer shadow-black transition-shadow duration-300 hover:shadow-lg disabled:cursor-not-allowed ${MIN_WIDTH[variant] ?? ""} ${className}`,
   };
 
   return href ? (

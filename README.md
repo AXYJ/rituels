@@ -13,7 +13,7 @@ Les règles changent à chaque partie : déduisez la logique cachée du système
 - **Chat intégré** : Discutez avec les autres joueurs dans le lobby et pendant la partie (avec défilement automatique). Les pseudos (10 caractères max) et messages (300 max, 1 par seconde) sont modérés par un LLM (Groq).
 - **Interface dynamique et réactive** : Animations fluides avec Framer Motion et design moderne.
 - **Système de sessions** : Sauvegarde locale de votre pseudonyme et détection automatique des nouveaux joueurs pour l'animation d'introduction.
-- **Pages indexables** : les règles détaillées et la FAQ ([`/regles`](https://rituels.xiao-web.com/regles)) ainsi que les mentions légales, la politique de confidentialité, la charte et les crédits ([`/mentions-legales`](https://rituels.xiao-web.com/mentions-legales)) sont servis sur de vraies URL rendues côté serveur, présentes dans le sitemap (le jeu lui-même reste une page unique à `/`).
+- **Pages indexables** : les règles détaillées et la FAQ ([`/regles`](https://rituels.xiao-web.com/regles)), l'univers du jeu (Skinner, les pigeons, les cartes de Zener : [`/a-propos`](https://rituels.xiao-web.com/a-propos)) ainsi que les mentions légales, la politique de confidentialité, la charte et les crédits ([`/mentions-legales`](https://rituels.xiao-web.com/mentions-legales)) sont servis sur de vraies URL rendues côté serveur, présentes dans le sitemap et reliées par un pied de page commun (le jeu lui-même reste une page unique à `/`).
 
 ## 🛠️ Stack Technique
 
@@ -49,6 +49,9 @@ npm install
 npm run dev
 ```
 L'application frontend sera accessible sur [http://localhost:3000](http://localhost:3000).
+
+### Référencement (IndexNow)
+Après un déploiement qui modifie des pages, `npm run indexnow` dans `frontend/` signale toutes les URL du sitemap en ligne à Bing et aux autres moteurs IndexNow (clé dans `frontend/public/<clé>.txt`).
 
 ## 📄 Licence
 
