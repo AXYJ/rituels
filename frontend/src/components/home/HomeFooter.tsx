@@ -11,7 +11,7 @@ export default function HomeFooter() {
       <div className="flex flex-col items-center justify-center gap-4">
         <div className="flex gap-16">
           {LEGAL_LINKS.map(({ label, href }) => (
-            <Link key={href} href={href} className="hover:underline">
+            <Link key={href} href={href} className="hover:underline text-3xl">
               {label}
             </Link>
           ))}
