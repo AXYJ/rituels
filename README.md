@@ -13,7 +13,7 @@ Les règles changent à chaque partie : déduisez la logique cachée du système
 - **Chat intégré** : Discutez avec les autres joueurs dans le lobby et pendant la partie (avec défilement automatique). Les pseudos (10 caractères max) et messages (300 max, 1 par seconde) sont modérés par un LLM (Groq).
 - **Interface dynamique et réactive** : Animations fluides avec Framer Motion et design moderne.
 - **Système de sessions** : Sauvegarde locale de votre pseudonyme et détection automatique des nouveaux joueurs pour l'animation d'introduction.
-- **Page légale indexable** : mentions légales, politique de confidentialité, charte et crédits sont servis sur une vraie URL, [`/mentions-legales`](https://rituels.xiao-web.com/mentions-legales), présente dans le sitemap (le jeu lui-même reste une page unique à `/`).
+- **Pages indexables** : les règles détaillées et la FAQ ([`/regles`](https://rituels.xiao-web.com/regles)) ainsi que les mentions légales, la politique de confidentialité, la charte et les crédits ([`/mentions-legales`](https://rituels.xiao-web.com/mentions-legales)) sont servis sur de vraies URL rendues côté serveur, présentes dans le sitemap (le jeu lui-même reste une page unique à `/`).
 
 ## 🛠️ Stack Technique
 
