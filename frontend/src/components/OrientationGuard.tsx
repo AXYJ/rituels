@@ -9,24 +9,12 @@ export default function OrientationGuard() {
   const [isMobilePortrait, setIsMobilePortrait] = useState(false);
 
   useEffect(() => {
-    // Tente de forcer l'orientation en paysage sur les navigateurs le supportant
-    const lockOrientation = async () => {
-      try {
-        const orientation = screen.orientation as unknown as {
-          lock?: (orientation: string) => Promise<void>;
-        };
-        if (orientation && typeof orientation.lock === "function") {
-          await orientation.lock("landscape");
-        }
-      } catch (error) {
-        console.warn(
-          "Screen orientation lock not supported or blocked by the browser",
-          error
-        );
-      }
+    // Try to force landscape. Browsers only allow it in fullscreen or an
+    // installed app, so a rejection is the normal case: ignore it silently.
+    const orientation = screen.orientation as unknown as {
+      lock?: (orientation: string) => Promise<void>;
     };
-
-    lockOrientation();
+    orientation?.lock?.("landscape").catch(() => {});
 
     const checkOrientation = () => {
       const isPortrait = window.matchMedia("(orientation: portrait)").matches;
@@ -58,7 +46,7 @@ export default function OrientationGuard() {
       <div className="mb-8 animate-pulse text-8xl">📱</div>
       <h2
         className="mb-4 text-4xl font-bold lg:text-5xl"
-        style={{ fontFamily: "var(--font-family-sweet-and-salty)" }}
+        style={{ fontFamily: "var(--font-sweet-and-salty)" }}
       >
         Tourner votre écran <br /> à l&apos;horizontal
       </h2>

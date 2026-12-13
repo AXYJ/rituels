@@ -19,7 +19,13 @@ const Separator = () => <hr className="my-16 w-full border-white/10" />;
 
 export default function MentionsLegalesPage() {
   return (
-    <main className="min-h-screen bg-[#191918] px-4 py-16">
+    <main className="font-rx100 min-h-screen bg-[#191918] px-4 py-16">
+      {/* RX100 (Indian Type Foundry) served by Fontshare, as its license requires: only this page loads it */}
+      <link
+        rel="stylesheet"
+        href="https://api.fontshare.com/v2/css?f[]=rx-100@400&display=swap"
+        precedence="default"
+      />
       <div className="mx-auto max-w-5xl">
         <Link
           href="/"
@@ -35,7 +41,9 @@ export default function MentionsLegalesPage() {
           <span>Retour à l&apos;accueil</span>
         </Link>
 
-        <h1 className="mb-16 text-center text-4xl text-white lg:text-7xl">Mentions légales et confidentialité</h1>
+        <h1 className="mb-16 text-center text-4xl text-white lg:text-7xl">
+          Mentions légales et confidentialité
+        </h1>
         <CharteSection />
         <Separator />
         <EditorSection />
@@ -48,7 +56,7 @@ export default function MentionsLegalesPage() {
           <ImageButton
             variant="long"
             href="/"
-            className="rounded-3xl px-12 py-4"
+            className="font-sweet-and-salty rounded-3xl px-12 py-4"
           >
             Retour à l&apos;accueil
           </ImageButton>

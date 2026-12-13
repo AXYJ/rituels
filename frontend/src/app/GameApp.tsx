@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
 import { GameProvider, useGame } from "../context/GameContext";
 
 // Import des composants
-import Home from "../components/pages/home";
+import Home from "../components/pages/Home";
 import Lobby from "../components/pages/Lobby";
 import Game from "../components/pages/Game";
 

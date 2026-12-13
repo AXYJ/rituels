@@ -15,7 +15,8 @@
 }
 
 @theme {
-  --font-family-sweet-and-salty: "Sweet and Salty";
+  --font-sweet-and-salty: "Sweet and Salty";
+  --font-rx100: "RX100", sans-serif;
   --color-red: #bc2e24;
   --color-green: #62c74d;
   --color-card-rouge: var(--color-card-rouge);
@@ -30,7 +31,7 @@ html {
 }
 
 body {
-  font-family: var(--font-family-sweet-and-salty);
+  font-family: var(--font-sweet-and-salty);
   color: white;
 }
 
@@ -43,7 +44,7 @@ h3 {
 }
 
 p {
-  @apply text-2xl;
+  @apply text-3xl;
 }
 
 button {
@@ -111,4 +112,3 @@ button {
 input::-webkit-calendar-picker-indicator {
   display: none !important;
 }
-
