@@ -1,5 +1,11 @@
-// Source unique du texte des règles, utilisé par la page d'accueil (home.tsx)
-// et par la modale en jeu (RulesModal.tsx). Modifier ici suffit pour les deux.
+// Texte des règles. RULES_SUMMARY : résumé de l'accueil (RulesSection.tsx), qui renvoie vers /regles.
+// Le reste : texte complet de la modale en jeu (RulesModal.tsx). La page /regles a son propre texte.
+
+export const RULES_SUMMARY = [
+  "Rituels est un jeu de cartes expérimental pour 2 à 4 joueurs : le premier à atteindre le quota de graines remporte la partie.",
+  "Chaque carte combine un symbole, qui vaut entre -1 et 3 graines, et une couleur, qui a un pouvoir : inversion, gel, répétition ou neutre.",
+  "Le piège : ces valeurs et ces pouvoirs sont tirés au hasard à chaque partie. À vous de les deviner en jouant.",
+];
 
 export const RULES_PARAGRAPHS = [
   "Rituels est un jeu de cartes expérimental pour 2 à 4 joueurs où le but est d'être le premier joueur à atteindre le quota de graines fixé à l'avance.",

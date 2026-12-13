@@ -35,6 +35,12 @@ body {
   color: white;
 }
 
+/* Titles stay in Sweet and Salty, even on pages whose text uses RX100 */
+h1,
+h2 {
+  font-family: var(--font-sweet-and-salty);
+}
+
 h2 {
   @apply text-3xl text-white lg:text-6xl;
 }
@@ -44,7 +50,7 @@ h3 {
 }
 
 p {
-  @apply text-3xl;
+  @apply text-2xl lg:text-3xl;
 }
 
 button {
